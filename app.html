@@ -200,6 +200,7 @@
   .ua-switch{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
   .ua-switch button{border:none;background:var(--card);color:var(--sub);font-size:13.5px;font-weight:700;padding:10px 18px;cursor:pointer;}
   .ua-switch button.active{background:var(--green);color:#fff;}
+  #btnPageToggle{font-weight:800;}
 
   .is-desktop .apk-only, [data-mode="desktop"] .apk-only { display: none !important; }
   .is-mobile .pc-only, [data-mode="mobile"] .pc-only { display: none !important; }
@@ -220,6 +221,7 @@
 <body>
 <div class="wrap">
 
+<div id="pageMain">
   <div class="topbar">
     <a href="index.html">品牌门户</a><span class="sep">/</span><span>小刘电子APP 下载</span>
   </div>
@@ -233,7 +235,7 @@
         <p class="slogan">快捷工具 · 让生活更简单</p>
       </div>
     </div>
-    <div class="ver" id="verBadge" title="点击跳到最新版本下载">最新版本：V3.59.018</div>
+    <div class="ver" id="verBadge" title="点击跳到最新版本下载">最新版本：V3.59.021</div>
   </div>
 
   <!-- ===== 最新版下载卡（手机） ===== -->
@@ -241,10 +243,10 @@
     <h2>下载最新版</h2>
     <p>推荐安装最新稳定版，功能最全、体验最好。</p>
     <a class="dl-btn" id="latestBtn"
-       href="apk/小刘电子APP_v3.59.018.apk"
-       download="小刘电子APP_v3.59.018.apk"
-       target="_blank" rel="noopener">下载 V3.59.018（最新）</a>
-    <p class="dl-sub">APK 文件 · 约 2.33 MB · Android 8.0 及以上可用</p>
+       href="apk/小刘电子APP_v3.59.021.apk"
+       download="小刘电子APP_v3.59.021.apk"
+       target="_blank" rel="noopener">下载 V3.59.021（最新）</a>
+    <p class="dl-sub">APK 文件 · 约 6.42 MB · Android 8.0 及以上可用</p>
     <div class="note">
       安装时如提示「未知来源」，请在设置中允许安装此应用。本软件完全免费，如有人向你收费，说明你被骗了。
     </div>
@@ -321,7 +323,7 @@
       </div>
       <div class="feat">
         <svg viewBox="0 0 24 24" fill="none" stroke="#00BCD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4"/><path d="M12 19v4"/><path d="M4.2 4.2l2.8 2.8"/><path d="M17 17l2.8 2.8"/><path d="M1 12h4"/><path d="M19 12h4"/><path d="M4.2 19.8L7 17"/><path d="M17 7l2.8-2.8"/></svg>
-        <div><b>深色模式</b><span>护眼深色主题随心切换</span></div>
+        <div><b>地图导航</b><span>高德地图 · 定位 · 搜地点</span></div>
       </div>
     </div>
   </div>
@@ -346,6 +348,70 @@
     </ol>
   </div>
 
+</div><!-- /pageMain -->
+
+<!-- ================= 附属包下载页 ================= -->
+<div id="pageSub" style="display:none">
+
+  <div class="topbar">
+    <a href="index.html">品牌门户</a><span class="sep">/</span><span>附属包下载</span>
+  </div>
+
+  <div class="banner">
+    <div class="banner-top">
+      <img class="logo" src="assets/icon.png" alt="小刘电子 附属包">
+      <div>
+        <h1>附属包下载</h1>
+        <p class="slogan">小刘电子系列 · 其他安装包</p>
+      </div>
+    </div>
+    <div class="ver">地图 · 通讯 · 配套工具，都能单独装</div>
+  </div>
+
+  <div class="card">
+    <h2>小刘电子地图</h2>
+    <p>独立的地图应用：瓦片地图、拖动缩放、卫星影像、定位、地点搜索。</p>
+    <a class="dl-btn" href="apk/小刘电子地图_v1.0.0.apk"
+       download="小刘电子地图_v1.0.0.apk" target="_blank" rel="noopener">下载 小刘电子地图 V1.0.0</a>
+    <p class="dl-sub">APK 文件 · 约 3.4 MB · Android 8.0 及以上可用</p>
+    <div class="note">
+      独立安装，不影响主 App。地图底图与地点搜索由高德提供服务。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>小刘电子通讯</h2>
+    <p>手机端独立聊天工具，和主 App 互通，装一个就够用。</p>
+    <div class="ver-group-title">全部版本（最新在最上面）</div>
+    <div class="ver-list">
+      <div class="ver-item">
+        <div class="ver-info">
+          <div class="ver-name">V1.0.1<span class="ver-badge latest">最新</span></div>
+          <div class="ver-meta">662 KB · 手机端独立聊天 · 与主 App 互通 · 新消息通知</div>
+        </div>
+        <a class="ver-btn" href="apk/小刘电子通讯_v1.0.1.apk" download>下载</a>
+      </div>
+      <div class="ver-item">
+        <div class="ver-info">
+          <div class="ver-name">V1.0.0</div>
+          <div class="ver-meta">659 KB · 首个版本 · 基础聊天与登录</div>
+        </div>
+        <a class="ver-btn" href="apk/小刘电子通讯_v1.0.0.apk" download>下载</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>安装说明</h2>
+    <ol class="steps">
+      <li>选择要装的附属包，点击<b>下载</b>按钮下载 APK 文件</li>
+      <li>打开文件，系统提示「未知来源」时选择<b>允许</b></li>
+      <li>按提示点击<b>安装</b>，完成后即可打开使用</li>
+    </ol>
+  </div>
+
+</div><!-- /pageSub -->
+
   <!-- ===== 官网导航 ===== -->
   <nav class="sitenav">
     <a href="index.html">返回门户</a>
@@ -353,6 +419,14 @@
     <a href="company-maomao-im.html">内蒙古猫猫电子科技有限公司</a>
     <a href="studio-xiaoliu.html">小刘电子工作室</a>
   </nav>
+
+  <!-- ===== 下载目录切换（主下载页 / 附属包下载页） ===== -->
+  <section class="ua-box">
+    <span class="ua-label">下载目录</span>
+    <div class="ua-switch" role="group" aria-label="切换主下载页与附属包下载页">
+      <button type="button" id="btnPageToggle">附属包下载</button>
+    </div>
+  </section>
 
   <!-- ===== 浏览模式切换 ===== -->
   <section class="ua-box">
@@ -375,6 +449,7 @@
   // ===== 版本数据（与 apk/ 目录文件名一一对应）=====
   var V31 = [];
   var V3XX = [
+    {file:"小刘电子APP_v3.59.021.apk", name:"V3.59.021", size:"6.42 MB", desc:"附属包管理 + 高德地图/定位/地点搜索；包名改为 com.xiaoliu.app（需卸载旧版重装）"},
     {file:"小刘电子APP_v3.59.018.apk", name:"V3.59.018", size:"2.33 MB", desc:"消息页升级：头像、我的主页、群聊、发图片、微信式时间胶囊；扫码仿微信；消息改系统推送响铃"},
     {file:"小刘电子APP_v3.59.017.apk", name:"V3.59.017", size:"2.21 MB", desc:"神秘小监控：电脑端绿白界面、局域网/外网切换、IPv6 外网直连；手机端支持 IPv6 地址"},
     {file:"小刘电子APP_v3.59.016.apk", name:"V3.59.016", size:"2.18 MB", desc:"天气/快递/节日农历/扫码；手持弹幕、当前位置、指南针水平仪、附近WiFi、附近蓝牙；隐藏密码专区"},
@@ -452,7 +527,7 @@
       if (h1) h1.textContent = "小刘电子通讯";
       if (sl) sl.textContent = "电脑端 · 消息不错过";
     } else {
-      if (verBadge) { verBadge.textContent = "最新版本：V3.59.018"; verBadge.title = "点击跳到最新版本下载"; }
+      if (verBadge) { verBadge.textContent = "最新版本：V3.59.021"; verBadge.title = "点击跳到最新版本下载"; }
       if (h1) h1.textContent = "小刘电子APP";
       if (sl) sl.textContent = "快捷工具 · 让生活更简单";
     }
@@ -480,6 +555,29 @@
       if(it){ it.scrollIntoView({behavior:"smooth", block:"center"}); }
     });
   }
+
+  // ===== 主下载页 / 附属包下载页 切换 =====
+  (function(){
+    var pm = document.getElementById("pageMain");
+    var ps = document.getElementById("pageSub");
+    var bt = document.getElementById("btnPageToggle");
+    if(!pm || !ps || !bt) return;
+    bt.addEventListener("click", function(){
+      var showingSub = ps.style.display !== "none";
+      if(showingSub){
+        ps.style.display = "none";
+        pm.style.display = "";
+        bt.textContent = "附属包下载";
+        bt.classList.remove("active");
+      } else {
+        pm.style.display = "none";
+        ps.style.display = "";
+        bt.textContent = "返回主下载";
+        bt.classList.add("active");
+      }
+      window.scrollTo(0,0);
+    });
+  })();
 </script>
 </body>
 </html>
