@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小刘电子 · 更新日志</title>
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root{
+    --green:#4CAF50; --green-dark:#388E3C; --ink:#1F2933; --sub:#6B7A8D;
+    --bg:#F4F7F5; --card:#FFFFFF; --line:#E4EAE6; --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 56px;}
+  .topbar{font-size:13px;color:var(--sub);margin-bottom:14px;}
+  .topbar a{color:var(--green-dark);text-decoration:none;font-weight:700;}
+  .topbar .sep{margin:0 8px;color:#C9D4CE;}
+  .hero{background:linear-gradient(135deg,#43A047 0%,#66BB6A 100%);border-radius:24px;padding:30px 26px;color:#fff;box-shadow:0 12px 30px rgba(76,175,80,.25);}
+  .hero h1{font-size:24px;font-weight:800;letter-spacing:.5px;}
+  .hero p{margin-top:8px;font-size:14px;opacity:.95;}
+  .hero .meta{margin-top:14px;font-size:12.5px;opacity:.9;}
+  .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;}
+  @media (max-width:560px){.sum{grid-template-columns:1fr;}}
+  .sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;}
+  .sum b{display:block;font-size:20px;color:var(--green-dark);}
+  .sum span{font-size:12px;color:var(--sub);}
+  .section-title{margin:30px 0 4px;font-size:17px;font-weight:800;}
+  .section-sub{font-size:13px;color:var(--sub);margin-bottom:16px;}
+  .tl{position:relative;padding-left:26px;}
+  .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:#DDEDDF;border-radius:2px;}
+  .item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+  .item::before{content:"";position:absolute;left:-23px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #EAF4EB;}
+  .item .date{font-size:12px;color:var(--green-dark);font-weight:700;letter-spacing:.03em;}
+  .item h3{font-size:15px;font-weight:800;margin:2px 0 4px;}
+  .item p{font-size:13px;color:var(--sub);}
+  .item .tagline{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;}
+  .item .tagline i{font-style:normal;font-size:11.5px;color:var(--green-dark);background:#F1F8F2;border:1px solid #DDEDDF;border-radius:8px;padding:2px 8px;}
+  .note{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:12.5px;color:var(--sub);}
+  .note b{color:var(--ink);}
+  .foot{text-align:center;margin-top:28px;font-size:12.5px;color:#9AA8B5;line-height:2;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="index.html">品牌门户</a><span class="sep">/</span><a href="app.html">APP 下载</a><span class="sep">/</span><span>更新日志</span></div>
+
+  <section class="hero">
+    <h1>小刘电子 · 更新日志</h1>
+    <p>从 10 月底的第一版，到现在对外发布的 V3.59.022。</p>
+    <div class="meta">最近更新：2026-12-19 · 共 22 个正式版本 · 另有 4 款独立应用</div>
+  </section>
+
+  <div class="sum">
+    <div><b>22</b><span>主应用版本</span></div>
+    <div><b>4</b><span>独立应用（通讯 · 地图 · SIM 监测 · 管理台）</span></div>
+    <div><b>50+</b><span>天持续更新</span></div>
+  </div>
+
+  <h2 class="section-title">版本时间线</h2>
+  <p class="section-sub">按发布时间排列，最新的在最上面。</p>
+
+  <div class="tl">
+    <div class="item">
+      <div class="date">2026-12-19</div>
+      <h3>官网域名上线 · 管理台 1.1.0</h3>
+      <p>自有域名 xiaoliudianzi.dpdns.org 启用，首页定为品牌门户；新增本站更新日志页；手机版管理台重做，去掉已废弃的公告模块，顶部密钥状态改为实时体检。</p>
+      <div class="tagline"><i>官网</i><i>管理台</i></div>
+    </div>
+    <div class="item">
+      <div class="date">2026-12-10 — 12-11</div>
+      <h3>V3.59.020 — 022 · 小刘电子地图</h3>
+      <p>安装包体积从 2.2 MB 跃升到 6.5 MB，把离线数据并入安装包，弱网下也能用；地图应用首发并更新到 1.0.1，通讯升到 1.0.2，SIM 监测 1.0.0 与 1.0.1 同日发布。</p>
+      <div class="tagline"><i>022</i><i>地图 1.0.1</i><i>通讯 1.0.2</i><i>SIM 监测</i></div>
+    </div>
+    <div class="item">
+      <div class="date">2026-11-28 — 12-01</div>
+      <h3>V3.59.017 · 018</h3>
+      <p>017 做了瘦身，砍掉用不上的资源；018 收尾定版。</p>
+      <div class="tagline"><i>017</i><i>018</i></div>
+    </div>
+    <div class="item">
+      <div class="date">2026-11-22 — 11-23</div>
+      <h3>V3.59.011 — 016 · 换正式签名</h3>
+      <p>全部安装包改用正式签名证书重签，以后升级可以直接覆盖安装；012 加入云端公告弹窗，013 接入五个新功能入口，015 并入全国省市号段库（体积一次涨 0.9 MB），016 延续这条功能线。</p>
+      <div class="tagline"><i>正式签名</i><i>公告弹窗</i><i>号段库</i></div>
+    </div>
+    <div class="item">
+      <div class="date">2026-11-14</div>
+      <h3>V3.59.011 · 通讯 1.0.1（新密钥版）</h3>
+      <p>第一轮密钥轮换，访问凭证不再以明文出现在源码里，改为编码存放。</p>
+      <div class="tagline"><i>密钥轮换</i></div>
+    </div>
+    <div class="item">
+      <div class="date">2026-11-10</div>
+      <h3>V3.59.008 — 010</h3>
+      <p>老代码库的最后三个版本，之后整体迁移到新包名，这三个包已停止分发。</p>
+      <div class="tagline"><i>旧版</i></div>
+    </div>
+    <div class="item">
+      <div class="date">2026-11-08</div>
+      <h3>V3.59.007 · 小刘电子通讯 1.0.0</h3>
+      <p>主应用跨过 1 MB；独立通讯应用立项并出第一版。</p>
+      <div class="tagline"><i>007</i><i>通讯 1.0.0</i></div>
+    </div>
+    <div class="item">
+      <div class="date">2026-11-01</div>
+      <h3>官方下载页上线</h3>
+      <p>站点第一版上线，历史版本归档目录建立，每个版本都可以单独下载。</p>
+      <div class="tagline"><i>官网</i></div>
+    </div>
+    <div class="item">
+      <div class="date">2026-10-31</div>
+      <h3>V3.59.002 — 006 · 打底</h3>
+      <p>从第一版起步，打包、签名、对齐这套发布流程彻底跑通，当天连出五个版本。</p>
+      <div class="tagline"><i>002 — 006</i></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">V3.59.022 里有什么</h2>
+  <p class="section-sub">当前对外分发的稳定版。</p>
+  <div class="note">
+    <b>日常工具</b>：拨号盘与号码归属地识别、天气、快递查询、手持弹幕、当前位置、附近 WiFi 与蓝牙扫描、指南针与水平仪。<br>
+    <b>互联功能</b>：云端公告、手机查看电脑摄像头。<br>
+    <b>配套应用</b>：小刘电子通讯（电脑与手机）、小刘电子地图、SIM 监测、手机版管理台。
+  </div>
+
+  <div class="note">
+    <b>说明</b>：本页的时间与功能依据发布记录整理。022 之前的版本仍可在下载页获取，但建议只用最新版；早期 008—010 已停止分发。所有版本只改功能才升版本号，密钥轮换不升版本号。
+  </div>
+
+  <footer class="foot">
+    小刘电子 · 出品<br>
+    完全免费 · 无广告 · 让生活更简单
+  </footer>
+</div>
+<script src="assets/xl-stats.js"></script>
+</body>
+</html>
