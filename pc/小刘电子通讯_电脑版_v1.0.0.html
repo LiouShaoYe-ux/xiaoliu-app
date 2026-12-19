@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小刘电子通讯 · 电脑版</title>
+<style>
+  :root{
+    --green:#4CAF50; --green-d:#388E3C; --green-l:#F1F8F2; --green-b:#DDEDDF;
+    --ink:#1F2933; --sub:#6B7A8D; --line:#E4EAE6; --bg:#F4F7F5; --card:#FFF;
+    --warn:#E65100; --err:#C62828;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;}
+  button{font:inherit;cursor:pointer}
+  input,textarea{font:inherit}
+
+  .app{height:100%;display:flex;flex-direction:column}
+  .topbar{background:var(--green);color:#fff;height:52px;display:flex;align-items:center;padding:0 18px;gap:12px;box-shadow:0 2px 10px rgba(76,175,80,.22);flex-shrink:0}
+  .topbar .logo{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:800}
+  .topbar b{font-size:15px;letter-spacing:.3px}
+  .topbar .ver{font-size:11.5px;opacity:.85;background:rgba(255,255,255,.16);padding:1px 7px;border-radius:8px}
+  .topbar .spacer{flex:1}
+  .topbar .who{font-size:12.5px;opacity:.95}
+  .topbar .tbtn{background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:8px;padding:6px 11px;font-size:12.5px}
+  .topbar .tbtn:hover{background:rgba(255,255,255,.3)}
+
+  .main{flex:1;display:flex;overflow:hidden}
+  .side{width:186px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
+  .side .item{padding:12px 16px;font-size:13.5px;color:var(--sub);border-left:3px solid transparent;display:flex;align-items:center;gap:9px}
+  .side .item:hover{background:var(--green-l);color:var(--green-d)}
+  .side .item.on{color:var(--green-d);font-weight:700;background:var(--green-l);border-left-color:var(--green)}
+  .side .badge{margin-left:auto;background:var(--green);color:#fff;font-size:11px;border-radius:9px;padding:0 6px;min-width:18px;text-align:center}
+  .side .foot{margin-top:auto;padding:12px 16px;font-size:11.5px;color:#9AA8B5;line-height:1.7}
+
+  .pane{flex:1;overflow:auto;padding:20px 24px}
+  .pane.nopad{padding:0}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  .card h3{font-size:15px;margin-bottom:4px}
+  .card .hint{font-size:12.5px;color:var(--sub);margin-bottom:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+  .field label{font-size:12.5px;color:var(--sub)}
+  .field input,.field textarea{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13.5px;outline:none;background:#fff}
+  .field input:focus,.field textarea:focus{border-color:var(--green)}
+  .btn{background:var(--green);color:#fff;border:none;border-radius:9px;padding:9px 18px;font-size:13.5px;font-weight:600}
+  .btn:hover{background:var(--green-d)}
+  .btn.sec{background:#fff;color:var(--green-d);border:1px solid var(--green-b)}
+  .btn.sec:hover{background:var(--green-l)}
+  .btn.mini{padding:5px 11px;font-size:12.5px}
+  .btn.danger{background:#fff;color:var(--err);border:1px solid #F3C9C9}
+  .btn:disabled{opacity:.55;cursor:default}
+
+  .login-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+  .login{width:min(560px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:0 12px 30px rgba(76,175,80,.10)}
+  .login h1{font-size:18px;margin-bottom:4px}
+  .login .sub{font-size:12.5px;color:var(--sub);margin-bottom:18px}
+  .tabs2{display:flex;gap:6px;margin-bottom:18px}
+  .tabs2 button{flex:1;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:10px;padding:9px 0;font-size:13px;font-weight:600}
+  .tabs2 button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .msgline{font-size:12.5px;border-radius:9px;padding:8px 11px;margin-top:10px;display:none}
+  .msgline.ok{display:block;background:var(--green-l);color:var(--green-d);border:1px solid var(--green-b)}
+  .msgline.err{display:block;background:#FDECEC;color:var(--err);border:1px solid #F3C9C9}
+
+  /* 聊天 */
+  .chat{display:flex;height:100%}
+  .conv{width:232px;border-right:1px solid var(--line);background:#fff;overflow:auto;flex-shrink:0}
+  .conv .c{padding:11px 14px;border-bottom:1px solid #F2F5F3;cursor:pointer}
+  .conv .c:hover{background:var(--green-l)}
+  .conv .c.on{background:var(--green-l);border-left:3px solid var(--green)}
+  .conv .c .n{font-size:13.5px;font-weight:600}
+  .conv .c .p{font-size:11.5px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chatbox{flex:1;display:flex;flex-direction:column;background:var(--bg)}
+  .chathead{height:48px;display:flex;align-items:center;padding:0 18px;background:#fff;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+  .chathead .st{font-size:11.5px;color:var(--sub);font-weight:400;margin-left:8px}
+  .msgs{flex:1;overflow:auto;padding:18px}
+  .b{max-width:66%;margin-bottom:10px;padding:9px 13px;border-radius:12px;font-size:13.5px;word-break:break-word;white-space:pre-wrap}
+  .b.me{margin-left:auto;background:var(--green);color:#fff;border-bottom-right-radius:4px}
+  .b.other{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .b .t{display:block;font-size:10.5px;opacity:.7;margin-top:3px}
+  .sendbar{display:flex;gap:10px;padding:12px 14px;background:#fff;border-top:1px solid var(--line)}
+  .sendbar textarea{flex:1;resize:none;height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+  .sendbar textarea:focus{border-color:var(--green)}
+  .empty{height:100%;display:flex;align-items:center;justify-content:center;color:#9AA8B5;font-size:13px;flex-direction:column;gap:8px}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #F2F5F3}
+  th{color:var(--sub);font-weight:600;font-size:12.5px;background:#FAFCFA}
+  tr:hover td{background:#FCFEFC}
+  .pill{display:inline-block;font-size:11.5px;border-radius:8px;padding:1px 8px;background:var(--green-l);color:var(--green-d);border:1px solid var(--green-b)}
+  .pill.gray{background:#F4F6F5;color:var(--sub);border-color:var(--line)}
+  .pill.red{background:#FDECEC;color:var(--err);border-color:#F3C9C9}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#2E3B34;color:#fff;
+    padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:99}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:760px){.side{width:56px}.side .item span.lbl{display:none}.side .item{justify-content:center}.side .foot{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="logo">刘</div>
+    <b>小刘电子通讯</b><span class="ver">电脑版 v1.0.0</span>
+    <div class="spacer"></div>
+    <span class="who" id="who"></span>
+    <button class="tbtn" id="btnSync" style="display:none">同步</button>
+    <button class="tbtn" id="btnOut" style="display:none">退出</button>
+  </div>
+
+  <!-- 未连接 / 未登录 -->
+  <div class="login-wrap" id="loginWrap">
+    <div class="login">
+      <h1>连接小刘电子云端</h1>
+      <div class="sub">填一次访问令牌，之后会记住。令牌只存在这台电脑上，不会上传到任何地方。</div>
+
+      <div class="tabs2">
+        <button id="tabSet" class="on">1 · 连接设置</button>
+        <button id="tabLogin">2 · 登录账号</button>
+      </div>
+
+      <!-- 设置 -->
+      <div id="paneSet">
+        <div class="field"><label>访问令牌（以 ghp_ 或 github_pat_ 开头）</label>
+          <input id="inToken" type="password" placeholder="粘贴令牌">
+        </div>
+        <div class="row">
+          <div class="field" style="flex:1"><label>仓库所有者</label><input id="inOwner" value="LiouShaoYe-ux"></div>
+          <div class="field" style="flex:1"><label>数据仓库</label><input id="inRepo" value="xiaoliu-db"></div>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnTest">测试连接并保存</button>
+          <button class="btn sec mini" id="btnClear">清除已保存的令牌</button>
+        </div>
+        <div class="msgline" id="setMsg"></div>
+        <div class="hint" style="margin-top:14px">令牌权限建议只给这个数据仓库的读写，别用能删仓库的全权限令牌。</div>
+      </div>
+
+      <!-- 登录 -->
+      <div id="paneLogin" style="display:none">
+        <div class="field"><label>账号</label><input id="inCode" placeholder="例如 lsy"></div>
+        <div class="field"><label>密码</label><input id="inPass" type="password" placeholder="密码"></div>
+        <button class="btn" id="btnLogin" style="width:100%">登录</button>
+        <div class="msgline" id="loginMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主体 -->
+  <div class="main" id="appMain" style="display:none">
+    <div class="side">
+      <div class="item on" data-view="msg"><span>💬</span><span class="lbl">消息</span><span class="badge" id="badgeMsg" style="display:none">0</span></div>
+      <div class="item" data-view="friend"><span>👥</span><span class="lbl">好友</span></div>
+      <div class="item" data-view="admin" id="navAdmin" style="display:none"><span>🛠</span><span class="lbl">管理后台</span></div>
+      <div class="item" data-view="set"><span>⚙</span><span class="lbl">设置</span></div>
+      <div class="foot">小刘电子 · 匠心写代码<br>好用不复杂</div>
+    </div>
+    <div class="pane nopad" id="view"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 基础工具 ================= */
+var $ = function(id){ return document.getElementById(id); };
+function toast(t){ var el=$("toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove("on");},1800); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function b64enc(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64dec(b64){ return decodeURIComponent(escape(atob(String(b64).replace(/\n/g,"")))); }
+function nowStr(){ var d=new Date(),p=function(n){return n<10?"0"+n:n;}; return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes()); }
+
+/* SHA-256（纯 JS，本地文件打开也能用） */
+function sha256(ascii){
+  function rrot(v,a){return (v>>>a)|(v<<(32-a));}
+  var mathPow=Math.pow, maxWord=mathPow(2,32), result="", words=[], asciiBitLength=ascii.length*8;
+  var hash=sha256.h=sha256.h||[], k=sha256.k=sha256.k||[], primeCounter=k.length;
+  var isComposite={};
+  for(var candidate=2; primeCounter<64; candidate++){
+    if(!isComposite[candidate]){
+      for(var i=0;i<313;i+=candidate) isComposite[i]=candidate;
+      hash[primeCounter]=(mathPow(candidate,.5)*maxWord)|0;
+      k[primeCounter++]=(mathPow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii+="\x80";
+  while(ascii.length%64-56) ascii+="\x00";
+  for(i=0;i<ascii.length;i++){
+    var j=ascii.charCodeAt(i);
+    if(j>>8) return "";
+    words[i>>2]|=j<<((3-i)%4)*8;
+  }
+  words[words.length]=(asciiBitLength/maxWord)|0;
+  words[words.length]=asciiBitLength;
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16), oldHash=hash;
+    hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15],w2=w[i-2];
+      var a=hash[0],e=hash[4];
+      var temp1=hash[7]+(rrot(e,6)^rrot(e,11)^rrot(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]
+        +(w[i]=(i<16)?w[i]:(w[i-16]+(rrot(w15,7)^rrot(w15,18)^(w15>>>3))+w[i-7]+(rrot(w2,17)^rrot(w2,19)^(w2>>>10)))|0);
+      var temp2=(rrot(a,2)^rrot(a,13)^rrot(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(temp1+temp2)|0].concat(hash);
+      hash[4]=(hash[4]+temp1)|0;
+    }
+    for(i=0;i<8;i++) hash[i]=(hash[i]+oldHash[i])|0;
+  }
+  for(i=0;i<8;i++) for(j=3;j+1;j--){ var b=(hash[i]>>(j*8))&255; result+=((b<16)?"0":"")+b.toString(16); }
+  return result;
+}
+
+/* ================= 存储与 GitHub API ================= */
+var CFG_KEY="xl_comm_cfg", SESSION_KEY="xl_comm_session";
+var cfg={owner:"LiouShaoYe-ux",repo:"xiaoliu-db",token:""};
+function loadCfg(){ try{ var s=localStorage.getItem(CFG_KEY); if(s) cfg=JSON.parse(s); }catch(e){} }
+function saveCfg(){ try{ localStorage.setItem(CFG_KEY,JSON.stringify(cfg)); }catch(e){} }
+
+var me=null; // {code,nick,role}
+
+function apiUrl(path){ return "https://api.github.com/repos/"+cfg.owner+"/"+cfg.repo+"/contents/"+path; }
+function apiHeaders(){ return {"Authorization":"token "+cfg.token,"Accept":"application/vnd.github+json","Content-Type":"application/json"}; }
+
+function ghGet(path){
+  return fetch(apiUrl(path)+"?t="+Date.now(),{headers:apiHeaders(),cache:"no-store"})
+    .then(function(r){
+      if(r.status===404) return null;
+      if(!r.ok) return r.text().then(function(t){ throw new Error("读取失败 "+r.status+" "+t.slice(0,120)); });
+      return r.json();
+    })
+    .then(function(j){ if(!j) return null; return {sha:j.sha, data:JSON.parse(b64dec(j.content))}; });
+}
+function ghPut(path,obj,sha,msg){
+  var body={message:msg||("update "+path),content:b64enc(JSON.stringify(obj,null,2))};
+  if(sha) body.sha=sha;
+  return fetch(apiUrl(path),{method:"PUT",headers:apiHeaders(),body:JSON.stringify(body)})
+    .then(function(r){ if(!r.ok) return r.text().then(function(t){ throw new Error("写入失败 "+r.status+" "+t.slice(0,140)); }); return r.json(); });
+}
+
+/* ================= 登录 ================= */
+function doTest(){
+  cfg.token=$("inToken").value.trim();
+  cfg.owner=$("inOwner").value.trim()||"LiouShaoYe-ux";
+  cfg.repo=$("inRepo").value.trim()||"xiaoliu-db";
+  var m=$("setMsg");
+  if(!cfg.token){ m.className="msgline err"; m.textContent="先把令牌粘贴进来"; return; }
+  m.className="msgline"; m.textContent="";
+  $("btnTest").disabled=true;
+  ghGet("db/users").then(function(d){
+    $("btnTest").disabled=false;
+    if(!d){ m.className="msgline err"; m.textContent="能连上仓库，但没找到 db/users 目录"; return; }
+    saveCfg();
+    m.className="msgline ok"; m.textContent="连接成功，共读到 "+(d.data.length||0)+" 个账号文件。接着去「登录账号」。";
+    setTimeout(function(){ switchLoginTab("login"); },700);
+  }).catch(function(e){
+    $("btnTest").disabled=false;
+    m.className="msgline err"; m.textContent=e.message||"连接失败，检查令牌是否有效、是否有该仓库权限";
+  });
+}
+
+function doLogin(){
+  var code=($("inCode").value||"").trim().toLowerCase();
+  var pass=($("inPass").value||"");
+  var m=$("loginMsg");
+  if(!cfg.token){ m.className="msgline err"; m.textContent="请先在「连接设置」里配上令牌"; return; }
+  if(!code||!pass){ m.className="msgline err"; m.textContent="账号和密码都要填"; return; }
+  m.className="msgline"; m.textContent="";
+  $("btnLogin").disabled=true;
+  var hash=sha256(pass);
+  ghGet("db/users/"+code+".json").then(function(u){
+    $("btnLogin").disabled=false;
+    if(!u){ m.className="msgline err"; m.textContent="没有这个账号"; return; }
+    if(u.data.pass!==hash){ m.className="msgline err"; m.textContent="密码不对"; return; }
+    me={code:u.data.code||code, nick:u.data.nick||code, role:u.data.role||"user"};
+    try{ localStorage.setItem(SESSION_KEY,JSON.stringify(me)); }catch(e){}
+    enterApp();
+  }).catch(function(e){ $("btnLogin").disabled=false; m.className="msgline err"; m.textContent=e.message||"登录失败"; });
+}
+
+function switchLoginTab(which){
+  var isSet=which==="set";
+  $("tabSet").classList.toggle("on",isSet);
+  $("tabLogin").classList.toggle("on",!isSet);
+  $("paneSet").style.display=isSet?"":"none";
+  $("paneLogin").style.display=isSet?"none":"";
+}
+
+/* ================= 主界面 ================= */
+var state={view:"msg", friends:[], msgs:[], curFriend:null, timer:null, lastCount:0};
+
+function enterApp(){
+  $("loginWrap").style.display="none";
+  $("appMain").style.display="flex";
+  $("who").textContent=me.nick+"（"+me.code+"）";
+  $("btnSync").style.display="";
+  $("btnOut").style.display="";
+  if(me.role==="admin") $("navAdmin").style.display="";
+  loadFriends().then(function(){ renderView(); startPoll(); });
+  if(location.hash==="#admin" && me.role==="admin") switchView("admin");
+}
+
+function logout(){
+  me=null; try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+  stopPoll();
+  $("appMain").style.display="none";
+  $("loginWrap").style.display="flex";
+  $("who").textContent=""; $("btnSync").style.display="none"; $("btnOut").style.display="none";
+}
+
+function loadFriends(){
+  return ghGet("db/friends/"+me.code+".json").then(function(d){
+    state.friends=(d&&d.data&&d.data.list)?d.data.list.map(function(x){return x.friend||x;}):[];
+    return state.friends;
+  }).catch(function(){ state.friends=[]; });
+}
+
+function loadMsgs(){
+  return ghGet("db/msg/"+me.code+".json").then(function(d){
+    state.msgs=(d&&d.data&&d.data.list)?d.data.list.slice():[];
+    return state.msgs;
+  }).catch(function(){ state.msgs=[]; });
+}
+
+function lastWith(code){
+  var arr=state.msgs.filter(function(m){ return m.from===code||m.to===code; });
+  return arr.length?arr[arr.length-1]:null;
+}
+
+function switchView(v){
+  state.view=v;
+  Array.prototype.forEach.call(document.querySelectorAll(".side .item"),function(el){
+    el.classList.toggle("on",el.getAttribute("data-view")===v);
+  });
+  renderView();
+}
+
+function renderView(){
+  var box=$("view");
+  if(state.view==="msg") renderMsg(box);
+  else if(state.view==="friend") renderFriend(box);
+  else if(state.view==="admin") renderAdmin(box);
+  else renderSet(box);
+}
+
+/* ---------- 消息 ---------- */
+function renderMsg(box){
+  box.innerHTML="";
+  var wrap=document.createElement("div"); wrap.className="chat"; wrap.style.height="100%";
+
+  var conv=document.createElement("div"); conv.className="conv";
+  if(!state.friends.length){
+    conv.innerHTML='<div style="padding:18px;color:#9AA8B5;font-size:12.5px">还没有好友，去「好友」里加一个。</div>';
+  }else{
+    state.friends.forEach(function(f){
+      var last=lastWith(f), d=document.createElement("div");
+      d.className="c"+(state.curFriend===f?" on":"");
+      d.innerHTML='<div class="n">'+esc(f)+'</div><div class="p">'+esc(last?(last.content||"").slice(0,22):"暂无消息")+'</div>';
+      d.onclick=function(){ state.curFriend=f; renderView(); };
+      conv.appendChild(d);
+    });
+  }
+
+  var right=document.createElement("div"); right.className="chatbox";
+  if(!state.curFriend){
+    right.innerHTML='<div class="empty"><div style="font-size:28px">💬</div><div>选左边一个好友开始聊天</div></div>';
+  }else{
+    right.innerHTML='<div class="chathead">'+esc(state.curFriend)+'<span class="st">云端同步 · 每 6 秒刷新</span></div>'
+      +'<div class="msgs" id="msgs"></div>'
+      +'<div class="sendbar"><textarea id="inSend" placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea><button class="btn" id="btnSend">发送</button></div>';
+  }
+  wrap.appendChild(conv); wrap.appendChild(right);
+  box.appendChild(wrap);
+
+  if(state.curFriend){
+    paintMsgs();
+    $("btnSend").onclick=sendMsg;
+    $("inSend").addEventListener("keydown",function(e){
+      if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); sendMsg(); }
+    });
+  }
+}
+
+function paintMsgs(){
+  var box=$("msgs"); if(!box) return;
+  var arr=state.msgs.filter(function(m){ return m.from===state.curFriend||m.to===state.curFriend; });
+  if(!arr.length){ box.innerHTML='<div class="empty" style="height:100%">还没有消息，说点什么吧</div>'; return; }
+  box.innerHTML=arr.map(function(m){
+    var mine=m.from===me.code;
+    return '<div class="b '+(mine?"me":"other")+'">'+esc(m.content)+'<span class="t">'+esc(m.time||"")+'</span></div>';
+  }).join("");
+  box.scrollTop=box.scrollHeight;
+}
+
+function sendMsg(){
+  var ta=$("inSend"); if(!ta) return;
+  var text=(ta.value||"").trim(); if(!text) return;
+  var f=state.curFriend;
+  ta.disabled=true;
+  var msg={id:Date.now(),from:me.code,to:f,content:text,time:nowStr()};
+  // 写自己
+  ghGet("db/msg/"+me.code+".json").then(function(d){
+    var obj=d?d.data:{list:[]}; obj.list=obj.list||[]; obj.list.push(msg);
+    return ghPut("db/msg/"+me.code+".json",obj,d?d.sha:null,"msg "+me.code+" -> "+f);
+  }).then(function(){
+    // 写对方
+    return ghGet("db/msg/"+f+".json").then(function(d2){
+      var o2=d2?d2.data:{list:[]}; o2.list=o2.list||[]; o2.list.push(msg);
+      return ghPut("db/msg/"+f+".json",o2,d2?d2.sha:null,"msg "+me.code+" -> "+f);
+    });
+  }).then(function(){
+    ta.value=""; ta.disabled=false;
+    state.msgs.push(msg);
+    paintMsgs();
+  }).catch(function(e){
+    ta.disabled=false;
+    toast(e.message||"发送失败");
+  });
+}
+
+/* ---------- 好友 ---------- */
+function renderFriend(box){
+  box.innerHTML=''
+   +'<div class="card"><h3>我的好友</h3><div class="hint">好友关系保存在云端，手机端和电脑端看到的是同一份。</div>'
+   +'<div id="flist"></div></div>'
+   +'<div class="card"><h3>添加好友</h3><div class="hint">输入对方的账号（就是登录名，比如 lsy）。加完对方也会看到你。</div>'
+   +'<div class="row"><input id="inAdd" placeholder="对方账号" style="flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 11px">'
+   +'<button class="btn" id="btnAdd">添加</button></div><div class="msgline" id="addMsg"></div></div>';
+
+  var fl=$("flist");
+  if(!state.friends.length){ fl.innerHTML='<div style="color:#9AA8B5;font-size:13px">还没有好友。</div>'; }
+  else{
+    var tb=document.createElement("table");
+    tb.innerHTML="<thead><tr><th>账号</th><th>最近消息</th><th style='width:150px'>操作</th></tr></thead><tbody>"
+      +state.friends.map(function(f){
+        var l=lastWith(f);
+        return "<tr><td>"+esc(f)+"</td><td style='color:#6B7A8D'>"+esc(l?(l.content||"").slice(0,26):"—")+"</td>"
+          +"<td><button class='btn mini sec' data-chat='"+esc(f)+"'>聊天</button> "
+          +"<button class='btn mini danger' data-del='"+esc(f)+"'>删除</button></td></tr>";
+      }).join("")+"</tbody>";
+    fl.appendChild(tb);
+    Array.prototype.forEach.call(fl.querySelectorAll("[data-chat]"),function(b){
+      b.onclick=function(){ state.curFriend=b.getAttribute("data-chat"); switchView("msg"); };
+    });
+    Array.prototype.forEach.call(fl.querySelectorAll("[data-del]"),function(b){
+      b.onclick=function(){
+        var f=b.getAttribute("data-del");
+        if(!confirm("把 "+f+" 从好友里删掉？")) return;
+        ghGet("db/friends/"+me.code+".json").then(function(d){
+          var o=d?d.data:{list:[]}; o.list=(o.list||[]).filter(function(x){ return (x.friend||x)!==f; });
+          return ghPut("db/friends/"+me.code+".json",o,d?d.sha:null,"del friend "+f);
+        }).then(function(){
+          state.friends=state.friends.filter(function(x){return x!==f;});
+          if(state.curFriend===f) state.curFriend=null;
+          renderView(); toast("已删除");
+        }).catch(function(e){ toast(e.message||"删除失败"); });
+      };
+    });
+  }
+
+  $("btnAdd").onclick=function(){
+    var f=($("inAdd").value||"").trim().toLowerCase();
+    var m=$("addMsg");
+    if(!f){ m.className="msgline err"; m.textContent="填对方账号"; return; }
+    if(f===me.code){ m.className="msgline err"; m.textContent="不能加自己"; return; }
+    m.className="msgline"; m.textContent="";
+    ghGet("db/users/"+f+".json").then(function(u){
+      if(!u) throw new Error("没有这个账号");
+      return ghGet("db/friends/"+me.code+".json").then(function(mine){
+        var o=mine?mine.data:{list:[]}; o.list=o.list||[];
+        if(!o.list.some(function(x){return (x.friend||x)===f;})) o.list.push({friend:f,created_at:nowStr()});
+        return ghPut("db/friends/"+me.code+".json",o,mine?mine.sha:null,"add friend "+f);
+      }).then(function(){
+        return ghGet("db/friends/"+f+".json").then(function(theirs){
+          var o=theirs?theirs.data:{list:[]}; o.list=o.list||[];
+          if(!o.list.some(function(x){return (x.friend||x)===me.code;})) o.list.push({friend:me.code,created_at:nowStr()});
+          return ghPut("db/friends/"+f+".json",o,theirs?theirs.sha:null,"add friend "+me.code);
+        });
+      }).then(function(){
+        loadFriends().then(function(){ renderView(); toast("已添加 "+f); });
+      });
+    }).catch(function(e){
+      m.className="msgline err"; m.textContent=e.message||"添加失败";
+    });
+  };
+}
+
+/* ---------- 管理后台 ---------- */
+function renderAdmin(box){
+  box.innerHTML=''
+   +'<div class="card"><h3>账号管理</h3><div class="hint">修改角色会直接写进云端，手机端下次打开就生效。</div><div id="utab"><div style="color:#9AA8B5;font-size:13px">读取中…</div></div></div>'
+   +'<div class="card"><h3>管理员申请</h3><div class="hint">申请列表里状态是 pending 的需要处理。</div><div id="atab"><div style="color:#9AA8B5;font-size:13px">读取中…</div></div></div>'
+   +'<div class="card"><h3>最近会话</h3><div class="hint">点账号可以看这个人和谁聊过、最近一条说了什么。</div><div id="mtab"><div style="color:#9AA8B5;font-size:13px">读取中…</div></div></div>';
+
+  ghGet("db/users").then(function(d){
+    var files=(d&&d.data)||[];
+    Promise.all(files.slice(0,60).map(function(f){
+      return ghGet("db/users/"+f.name).then(function(u){ return u?{file:f.name,data:u.data}:null; }).catch(function(){return null;});
+    })).then(function(list){
+      list=list.filter(Boolean);
+      var tb=document.createElement("table");
+      tb.innerHTML="<thead><tr><th>账号</th><th>昵称</th><th>注册时间</th><th>角色</th><th style='width:120px'>操作</th></tr></thead><tbody>"
+        +list.map(function(x){
+          var d=x.data, role=d.role||"user";
+          return "<tr><td>"+esc(d.code||x.file.replace(".json",""))+"</td><td>"+esc(d.nick||"")+"</td><td style='color:#6B7A8D'>"+esc((d.created||"").slice(0,16))+"</td>"
+            +"<td><span class='pill"+(role==="admin"?"":" gray")+"'>"+esc(role)+"</span></td>"
+            +"<td><button class='btn mini sec' data-role='"+esc(x.file)+"' data-next='"+(role==="admin"?"user":"admin")+"'>"+(role==="admin"?"降为用户":"设为管理员")+"</button></td></tr>";
+        }).join("")+"</tbody>";
+      var host=$("utab"); host.innerHTML=""; host.appendChild(tb);
+      Array.prototype.forEach.call(host.querySelectorAll("[data-role]"),function(b){
+        b.onclick=function(){
+          var file=b.getAttribute("data-role"), next=b.getAttribute("data-next");
+          b.disabled=true;
+          ghGet("db/users/"+file).then(function(u){
+            var o=u.data; o.role=next;
+            return ghPut("db/users/"+file,o,u.sha,"role "+file+" -> "+next);
+          }).then(function(){ toast("已更新"); renderAdmin($("view")); })
+            .catch(function(e){ b.disabled=false; toast(e.message||"更新失败"); });
+        };
+      });
+    });
+  }).catch(function(e){ $("utab").innerHTML='<div style="color:#C62828;font-size:13px">'+esc(e.message||"读取失败")+'</div>'; });
+
+  ghGet("db/admin/applications.json").then(function(d){
+    var list=(d&&d.data&&d.data.list)||[];
+    var host=$("atab");
+    if(!list.length){ host.innerHTML='<div style="color:#9AA8B5;font-size:13px">暂无申请。</div>'; return; }
+    var tb=document.createElement("table");
+    tb.innerHTML="<thead><tr><th>姓名</th><th>邮箱</th><th>手机</th><th>QQ</th><th>状态</th><th style='width:130px'>操作</th></tr></thead><tbody>"
+      +list.map(function(a,i){
+        var st=a.status||"pending";
+        var cls=st==="approved"?"":(st==="rejected"?" red":" gray");
+        return "<tr><td>"+esc(a.realname||"")+"</td><td>"+esc(a.mail||"")+"</td><td>"+esc(a.phone||"")+"</td><td>"+esc(a.qq||"")+"</td>"
+          +"<td><span class='pill"+cls+"'>"+esc(st)+"</span></td>"
+          +"<td>"+(st==="pending"
+            ?"<button class='btn mini' data-app='"+i+"' data-act='approved'>通过</button> <button class='btn mini danger' data-app='"+i+"' data-act='rejected'>拒绝</button>"
+            :"<span style='color:#9AA8B5;font-size:12px'>已处理</span>")+"</td></tr>";
+      }).join("")+"</tbody>";
+    host.innerHTML=""; host.appendChild(tb);
+    Array.prototype.forEach.call(host.querySelectorAll("[data-app]"),function(b){
+      b.onclick=function(){
+        var i=+b.getAttribute("data-app"), act=b.getAttribute("data-act");
+        b.disabled=true;
+        ghGet("db/admin/applications.json").then(function(dd){
+          var o=dd.data; o.list[i].status=act; o.list[i].handled_at=nowStr();
+          return ghPut("db/admin/applications.json",o,dd.sha,"apply #"+i+" -> "+act);
+        }).then(function(){ toast("已处理"); renderAdmin($("view")); })
+          .catch(function(e){ b.disabled=false; toast(e.message||"处理失败"); });
+      };
+    });
+  }).catch(function(e){ $("atab").innerHTML='<div style="color:#C62828;font-size:13px">'+esc(e.message||"读取失败")+'</div>'; });
+
+  ghGet("db/msg").then(function(d){
+    var files=(d&&d.data)||[];
+    Promise.all(files.slice(0,60).map(function(f){
+      return ghGet("db/msg/"+f.name).then(function(m){
+        if(!m) return null;
+        var list=(m.data&&m.data.list)||[];
+        return {code:f.name.replace(".json",""), count:list.length, last:list.length?list[list.length-1]:null};
+      }).catch(function(){return null;});
+    })).then(function(list){
+      list=list.filter(Boolean).sort(function(a,b){ return b.count-a.count; });
+      var host=$("mtab");
+      if(!list.length){ host.innerHTML='<div style="color:#9AA8B5;font-size:13px">暂无会话。</div>'; return; }
+      var tb=document.createElement("table");
+      tb.innerHTML="<thead><tr><th>账号</th><th>消息条数</th><th>最近一条</th><th>时间</th></tr></thead><tbody>"
+        +list.map(function(x){
+          var l=x.last||{};
+          return "<tr><td>"+esc(x.code)+"</td><td>"+x.count+"</td><td style='color:#6B7A8D'>"+esc((l.content||"—").slice(0,40))+"</td><td style='color:#9AA8B5'>"+esc(l.time||"")+"</td></tr>";
+        }).join("")+"</tbody>";
+      host.innerHTML=""; host.appendChild(tb);
+    });
+  }).catch(function(e){ $("mtab").innerHTML='<div style="color:#C62828;font-size:13px">'+esc(e.message||"读取失败")+'</div>'; });
+}
+
+/* ---------- 设置 ---------- */
+function renderSet(box){
+  box.innerHTML=''
+   +'<div class="card"><h3>当前账号</h3>'
+   +'<table><tbody>'
+   +'<tr><th style="width:110px">账号</th><td>'+esc(me.code)+'</td></tr>'
+   +'<tr><th>昵称</th><td>'+esc(me.nick)+'</td></tr>'
+   +'<tr><th>角色</th><td><span class="pill'+(me.role==="admin"?"":" gray")+'">'+esc(me.role)+'</span></td></tr>'
+   +'<tr><th>数据仓库</th><td>'+esc(cfg.owner+"/"+cfg.repo)+'</td></tr>'
+   +'</tbody></table></div>'
+   +'<div class="card"><h3>数据</h3><div class="hint">所有消息与好友都存在云端仓库里，换电脑登录同一账号就能看到。</div>'
+   +'<div class="row"><button class="btn sec" id="btnReload">重新拉取数据</button>'
+   +'<button class="btn danger" id="btnWipe">清除本机令牌并退出</button></div></div>'
+   +'<div class="card"><h3>关于</h3><div class="hint">小刘电子通讯 · 电脑版 v1.0.0<br>内蒙古猫猫电子科技有限公司 出品<br>官方 QQ 3652380235 · 讨论群 1130595817</div></div>';
+  $("btnReload").onclick=function(){ loadFriends().then(loadMsgs).then(function(){ renderView(); toast("已刷新"); }); };
+  $("btnWipe").onclick=function(){
+    if(!confirm("清除本机保存的令牌？下次要重新粘贴。")) return;
+    try{ localStorage.removeItem(CFG_KEY); localStorage.removeItem(SESSION_KEY); }catch(e){}
+    location.reload();
+  };
+}
+
+/* ================= 轮询 ================= */
+function startPoll(){
+  stopPoll();
+  state.timer=setInterval(function(){
+    if(!me) return;
+    loadMsgs().then(function(){
+      if(state.view==="msg") paintMsgs();
+      var unread=state.msgs.filter(function(m){ return m.to===me.code; }).length;
+      var badge=$("badgeMsg");
+      if(unread){ badge.style.display=""; badge.textContent=unread>99?"99+":String(unread); }
+      else badge.style.display="none";
+    });
+  },6000);
+}
+function stopPoll(){ if(state.timer){ clearInterval(state.timer); state.timer=null; } }
+
+/* ================= 事件绑定 ================= */
+$("tabSet").onclick=function(){ switchLoginTab("set"); };
+$("tabLogin").onclick=function(){ switchLoginTab("login"); };
+$("btnTest").onclick=doTest;
+$("btnLogin").onclick=doLogin;
+$("btnClear").onclick=function(){ try{ localStorage.removeItem(CFG_KEY); }catch(e){} $("inToken").value=""; toast("已清除"); };
+$("btnOut").onclick=logout;
+$("btnSync").onclick=function(){ loadFriends().then(loadMsgs).then(function(){ renderView(); toast("已同步"); }); };
+Array.prototype.forEach.call(document.querySelectorAll(".side .item"),function(el){
+  el.onclick=function(){ switchView(el.getAttribute("data-view")); };
+});
+$("inPass").addEventListener("keydown",function(e){ if(e.key==="Enter") doLogin(); });
+
+/* ================= 启动 ================= */
+(function boot(){
+  loadCfg();
+  $("inToken").value=cfg.token||"";
+  $("inOwner").value=cfg.owner||"LiouShaoYe-ux";
+  $("inRepo").value=cfg.repo||"xiaoliu-db";
+  if(cfg.token) switchLoginTab("login");
+  var sess=null;
+  try{ sess=JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); }catch(e){}
+  if(sess&&cfg.token){ me=sess; enterApp(); }
+})();
+</script>
+</body>
+</html>
